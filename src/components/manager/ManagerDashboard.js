@@ -52,7 +52,7 @@ function ManagerDashboard() {
       console.log('🔍 Manager Dashboard: Fetching tire requests from MongoDB...');
       
       // Try MongoDB tire_requests collection via Railway backend
-      const response = await fetch('https://tirebackend-production.up.railway.app/api/tire-requests', {
+      const response = await fetch('/api/tire-requests', {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -75,11 +75,11 @@ function ManagerDashboard() {
             // If it's a relative path, construct full Railway URL
             if (photoUrl.startsWith('/uploads/') || photoUrl.startsWith('uploads/')) {
               const cleanPath = photoUrl.replace(/^\/uploads\/|^uploads\//, '');
-              return `https://tirebackend-production.up.railway.app/uploads/${cleanPath}`;
+              return `/uploads/${cleanPath}`;
             }
             
             // If it's just a filename, add the full path
-            return `https://tirebackend-production.up.railway.app/uploads/${photoUrl}`;
+            return `/uploads/${photoUrl}`;
           }) : []
         }));
         
@@ -296,12 +296,12 @@ function ManagerDashboard() {
                         
                         // Handle relative paths from MongoDB
                         if (originalUrl.startsWith('/uploads/')) {
-                          return `https://tirebackend-production.up.railway.app${originalUrl}`;
+                          return originalUrl;
                         }
                         
                         // Handle direct filenames from MongoDB
                         if (!originalUrl.startsWith('/')) {
-                          return `https://tirebackend-production.up.railway.app/uploads/${originalUrl}`;
+                          return `/uploads/${originalUrl}`;
                         }
                         
                         // Fallback to BASE_URL for legacy data
@@ -332,7 +332,7 @@ function ManagerDashboard() {
                               
                               // Level 1: Try direct Railway backend URL
                               const filename = url.split('/').pop().split('?')[0];
-                              const railwayUrl = `https://tirebackend-production.up.railway.app/uploads/${filename}`;
+                              const railwayUrl = `/uploads/${filename}`;
                               
                               console.log(`🔄 Manager Dashboard Level 1 fallback: ${railwayUrl}`);
                               e.target.src = railwayUrl;
